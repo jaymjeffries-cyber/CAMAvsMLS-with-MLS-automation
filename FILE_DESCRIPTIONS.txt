@@ -1,0 +1,139 @@
+📁 FILE DESCRIPTIONS
+====================
+
+Here's what each file does in your GitHub repository:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📄 CORE APPLICATION FILES
+
+1. streamlit_app.py (24 KB)
+   ► Main Streamlit web application
+   ► Provides interactive UI with file uploads
+   ► Works on Streamlit Cloud
+   ► Users upload MLS + CAMA files, run comparison, download reports
+   ► THIS IS YOUR PRIMARY FILE FOR WEB DEPLOYMENT
+
+2. mls_scraper_and_comparison.py (46 KB)
+   ► Complete automation script with web scraping
+   ► Logs into MLS Matrix and downloads fresh data
+   ► Runs comparison automatically
+   ► Designed for Google Colab or local Python environments
+   ► NOT suitable for Streamlit Cloud (uses Selenium)
+   ► Include in repo for local/Colab use
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚙️ CONFIGURATION FILES
+
+3. requirements.txt
+   ► Lists all Python package dependencies
+   ► Streamlit automatically installs these when deploying
+   ► Includes: streamlit, pandas, numpy, openpyxl, selenium, etc.
+
+4. packages.txt
+   ► Lists system-level dependencies for Streamlit Cloud
+   ► Includes: chromium, chromium-driver (for Selenium)
+   ► Note: Selenium may still have limitations on Streamlit Cloud
+
+5. .gitignore
+   ► Tells Git which files to ignore/not upload
+   ► Protects credentials, data files, and temporary files
+   ► CRITICAL for security!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOCUMENTATION
+
+6. README.md
+   ► Complete project documentation
+   ► Installation instructions
+   ► Configuration guide
+   ► Troubleshooting tips
+   ► Shows up as main page on GitHub
+
+7. DEPLOYMENT_GUIDE.txt
+   ► Step-by-step deployment instructions
+   ► File structure overview
+   ► Security best practices
+   ► Quick start guide
+
+8. FILE_DESCRIPTIONS.txt (this file)
+   ► Explains what each file does
+   ► Reference guide
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔐 STREAMLIT CONFIGURATION (in .streamlit folder)
+
+9. .streamlit/config.toml
+   ► Streamlit app settings
+   ► Theme colors, upload limits, server settings
+   ► Safe to commit to GitHub
+
+10. .streamlit/secrets.toml.example
+    ► Template for credentials
+    ► Shows the format for secrets
+    ► Users copy this to secrets.toml locally
+    ► The actual secrets.toml is gitignored
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📤 WHAT TO UPLOAD TO GITHUB:
+
+REQUIRED:
+✅ streamlit_app.py
+✅ requirements.txt
+✅ .gitignore
+✅ README.md
+
+RECOMMENDED:
+✅ mls_scraper_and_comparison.py (for local use)
+✅ packages.txt
+✅ DEPLOYMENT_GUIDE.txt
+✅ FILE_DESCRIPTIONS.txt
+✅ .streamlit/config.toml
+✅ .streamlit/secrets.toml.example
+
+NEVER UPLOAD:
+❌ .streamlit/secrets.toml (actual credentials)
+❌ Any .xlsx or .csv data files
+❌ Any files with passwords or API keys
+❌ Screenshots (.png files)
+❌ __pycache__ folders
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 WHICH FILE DOES WHAT?
+
+FOR WEB DEPLOYMENT:
+→ Use streamlit_app.py as your main file in Streamlit Cloud
+
+FOR LOCAL AUTOMATION:
+→ Use mls_scraper_and_comparison.py in Google Colab or local Python
+
+FOR SETUP:
+→ requirements.txt installs Python packages
+→ packages.txt installs system dependencies
+
+FOR DOCUMENTATION:
+→ README.md explains the project
+→ DEPLOYMENT_GUIDE.txt walks through deployment
+
+FOR SECURITY:
+→ .gitignore protects sensitive files
+→ secrets.toml.example shows how to configure secrets
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 PRO TIPS:
+
+1. Start with streamlit_app.py for easiest deployment
+2. Keep mls_scraper_and_comparison.py for local use
+3. Always check .gitignore before committing
+4. Test locally before deploying to cloud
+5. Keep README.md updated as you make changes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Need help? Check DEPLOYMENT_GUIDE.txt for detailed instructions!

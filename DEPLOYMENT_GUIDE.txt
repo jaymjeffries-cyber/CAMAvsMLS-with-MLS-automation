@@ -1,0 +1,129 @@
+GITHUB + STREAMLIT DEPLOYMENT GUIDE
+====================================
+
+📦 FILES YOU NEED IN YOUR GITHUB REPOSITORY:
+
+Your GitHub repository should have this structure:
+
+mls-cama-comparison/
+├── streamlit_app.py              ← Main Streamlit app (file upload version)
+├── mls_scraper_and_comparison.py ← Full automation script (local use only)
+├── requirements.txt              ← Python dependencies
+├── packages.txt                  ← System dependencies for Streamlit Cloud
+├── .gitignore                    ← Files to exclude from Git
+├── README.md                     ← Project documentation
+└── .streamlit/
+    ├── config.toml               ← Streamlit configuration
+    └── secrets.toml.example      ← Template for secrets (copy to secrets.toml locally)
+
+⚠️ IMPORTANT: DO NOT commit secrets.toml to GitHub!
+
+
+🚀 DEPLOYMENT STEPS:
+
+1. CREATE GITHUB REPOSITORY
+   - Go to github.com and create a new repository
+   - Name it something like "mls-cama-comparison"
+   - Make it private if dealing with sensitive data
+
+2. UPLOAD FILES TO GITHUB
+   - Upload all files listed above
+   - Make sure .gitignore is included to protect sensitive files
+   - DO NOT upload any data files (.xlsx, .csv)
+   - DO NOT upload actual credentials
+
+3. DEPLOY TO STREAMLIT CLOUD
+   a) Go to share.streamlit.io
+   b) Sign in with your GitHub account
+   c) Click "New app"
+   d) Select your repository
+   e) Set main file: streamlit_app.py
+   f) Click "Deploy"
+
+4. CONFIGURE SECRETS (Optional - for web scraping)
+   In Streamlit Cloud dashboard:
+   - Go to your app settings
+   - Click "Secrets"
+   - Add your credentials:
+     
+     [mls]
+     username = "your_username"
+     password = "your_password"
+     
+     [cama]
+     window_id = "your_window_id"
+
+
+📌 IMPORTANT NOTES:
+
+STREAMLIT VERSION vs LOCAL VERSION:
+- streamlit_app.py = Web interface with file uploads (works on Streamlit Cloud)
+- mls_scraper_and_comparison.py = Full automation with web scraping (local use only)
+
+WHY TWO VERSIONS?
+- Streamlit Cloud has LIMITED support for browser automation (Selenium)
+- The web version (streamlit_app.py) accepts manual file uploads instead
+- The automation version works great on your local machine or Google Colab
+
+RECOMMENDED WORKFLOW:
+1. Use mls_scraper_and_comparison.py locally to scrape MLS data
+2. Upload the scraped CSV + CAMA file to your Streamlit app
+3. Run comparison and download reports through the web interface
+
+ALTERNATIVE: Run everything locally
+- Clone your GitHub repo
+- Install dependencies: pip install -r requirements.txt
+- Run: streamlit run streamlit_app.py
+- This gives you the web interface on your local machine
+
+
+🔐 SECURITY BEST PRACTICES:
+
+✅ DO:
+- Use .gitignore to exclude sensitive files
+- Store credentials in Streamlit secrets
+- Keep your repository private if handling PII
+- Review files before committing
+
+❌ DON'T:
+- Commit passwords or API keys
+- Upload actual property data to public repos
+- Share your secrets.toml file
+- Commit database exports
+
+
+🐛 TROUBLESHOOTING:
+
+"Module not found" error:
+→ Make sure requirements.txt is in your repo root
+
+"File too large" error:
+→ Streamlit has upload limits. Split large files or process locally
+
+"Permission denied" on secrets:
+→ Make sure secrets are configured in Streamlit Cloud dashboard
+
+Selenium doesn't work on Streamlit Cloud:
+→ Use the file upload version (streamlit_app.py) instead
+→ Or run the automation script locally and upload results
+
+
+📞 NEED HELP?
+
+- Check README.md for detailed documentation
+- Review Streamlit docs: docs.streamlit.io
+- Check GitHub Issues on your repository
+- Test locally before deploying to cloud
+
+
+🎯 QUICK START FOR STREAMLIT CLOUD:
+
+1. Upload all files to GitHub (except secrets.toml and data files)
+2. Go to share.streamlit.io
+3. Connect your GitHub repo
+4. Set main file: streamlit_app.py
+5. Deploy!
+6. Upload your MLS and CAMA files through the web interface
+7. Download comparison reports
+
+That's it! Your app will be live at your-app.streamlit.app
